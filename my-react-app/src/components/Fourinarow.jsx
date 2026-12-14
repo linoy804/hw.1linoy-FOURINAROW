@@ -30,7 +30,7 @@ function Forinarow() {
     const [gameStarted, setGameStarted] = useState(false);
 
     const handelClick =(colIndex)=> {
-        // מונעים לחיצה אם יש כבר מנצח או אם הטיימר של ה-Undo עדיין רץ
+        // מניעת לחיצה אם יש כבר מנצח או אם הטיימר של ה-Undo עדיין רץ
         if (winner !== null || lastMove !== null) {
             return
         }
@@ -38,7 +38,7 @@ function Forinarow() {
 
         let availableRow = -1; //ערך התחלתי מינוס 1 משום שמספר השורה הכי עליונה היא 0,משתנה זה הוא מספר השורה הפנויה שנמצא להניח את האסימון
         for (let i = board.length - 1; i >= 0; i--) { //הלולאה שסורקת את העמודה מלמטה למעלה
-            if (board[i][colIndex].value === "") {  // בתוך כל סיבוב, אנחנו בודקים משבצת ספציפית
+            if (board[i][colIndex].value === "") {
                 availableRow = i;
                 break;
             }
@@ -52,7 +52,6 @@ function Forinarow() {
         newBoard[availableRow][colIndex].value = player;
         newBoard[availableRow][colIndex].color = player === "Red" ? player1Color : player2Color;
 
-// אם יש ניצחון מכריזים מיד; אחרת שומרים את המהלך ומפעילים את הטיימר (בלי להחליף תור עדיין)
         if (checkWinner()) {
             setWinner(player);
             updateScore(newBoard);
